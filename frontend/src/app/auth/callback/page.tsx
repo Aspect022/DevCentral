@@ -12,37 +12,37 @@ function CallbackContent() {
   useEffect(() => {
     const code = searchParams.get("code");
     
+    const handleCallback = async (authCode: string) => {
+      try {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+        const response = await fetch(`${apiUrl}/api/auth/github/callback?code=${authCode}`, {
+          method: "POST",
+        });
+        
+        if (!response.ok) {
+          throw new Error("Failed to authenticate");
+        }
+        
+        const data = await response.json();
+        
+        // Store the token (in production, use secure storage)
+        localStorage.setItem("access_token", data.access_token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        
+        // Redirect to dashboard
+        router.push("/code");
+      } catch (error) {
+        console.error("Authentication error:", error);
+        setError("Failed to authenticate with GitHub");
+      }
+    };
+    
     if (code) {
       handleCallback(code);
     } else {
       setError("No authorization code received");
     }
-  }, [searchParams]);
-
-  const handleCallback = async (code: string) => {
-    try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-      const response = await fetch(`${apiUrl}/api/auth/github/callback?code=${code}`, {
-        method: "POST",
-      });
-      
-      if (!response.ok) {
-        throw new Error("Failed to authenticate");
-      }
-      
-      const data = await response.json();
-      
-      // Store the token (in production, use secure storage)
-      localStorage.setItem("access_token", data.access_token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      
-      // Redirect to dashboard
-      router.push("/code");
-    } catch (error) {
-      console.error("Authentication error:", error);
-      setError("Failed to authenticate with GitHub");
-    }
-  };
+  }, [searchParams, router]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-secondary p-4">

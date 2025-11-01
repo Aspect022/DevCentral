@@ -7,8 +7,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Code, Plus, Search } from "lucide-react";
 
+interface Snippet {
+  id: string;
+  title: string;
+  code: string;
+  language: string;
+}
+
 export default function CodePage() {
-  const [snippets, setSnippets] = useState<any[]>([]);
+  const [snippets, setSnippets] = useState<Snippet[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
 
   return (

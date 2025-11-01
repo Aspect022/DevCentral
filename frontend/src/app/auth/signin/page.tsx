@@ -1,14 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Github } from "lucide-react";
 
 export default function SignInPage() {
-  const router = useRouter();
-
   const handleGitHubSignIn = async () => {
     try {
       // In production, this would call your backend API to get the GitHub OAuth URL
