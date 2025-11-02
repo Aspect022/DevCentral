@@ -6,14 +6,11 @@ import { cn } from "@/lib/utils";
 interface LetterGlitchBackgroundProps {
   className?: string;
   glitchSpeed?: number;
-  centerVignette?: boolean;
-  smooth?: boolean;
 }
 
 export function LetterGlitchBackground({
   className,
   glitchSpeed = 50,
-  centerVignette = true,
 }: LetterGlitchBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -76,7 +73,6 @@ export function LetterGlitchBackground({
       ref={canvasRef}
       className={cn(
         "absolute inset-0 z-0",
-        centerVignette && "mask-gradient-radial",
         className
       )}
     />

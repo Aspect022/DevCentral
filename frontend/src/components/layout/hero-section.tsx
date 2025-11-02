@@ -17,7 +17,7 @@ export function HeroSection() {
 
   return (
     <section className="relative flex flex-col items-center justify-center min-h-screen text-center overflow-hidden bg-[#0A0A0A] pt-16">
-      <LetterGlitchBackground glitchSpeed={50} centerVignette smooth />
+      <LetterGlitchBackground glitchSpeed={50} />
       
       <div className="relative z-10 container mx-auto px-4">
         <motion.h1

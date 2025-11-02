@@ -61,6 +61,24 @@ const glowClasses = {
   pink: "group-hover:shadow-pink-400/30",
 };
 
+const borderClasses = {
+  cyan: "hover:border-cyan-400/50",
+  purple: "hover:border-purple-400/50",
+  green: "hover:border-green-400/50",
+  orange: "hover:border-orange-400/50",
+  yellow: "hover:border-yellow-400/50",
+  pink: "hover:border-pink-400/50",
+};
+
+const bgClasses = {
+  cyan: "bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 border-cyan-400/30",
+  purple: "bg-gradient-to-br from-purple-500/20 to-purple-500/5 border-purple-400/30",
+  green: "bg-gradient-to-br from-green-500/20 to-green-500/5 border-green-400/30",
+  orange: "bg-gradient-to-br from-orange-500/20 to-orange-500/5 border-orange-400/30",
+  yellow: "bg-gradient-to-br from-yellow-500/20 to-yellow-500/5 border-yellow-400/30",
+  pink: "bg-gradient-to-br from-pink-500/20 to-pink-500/5 border-pink-400/30",
+};
+
 export function FeatureCards() {
   return (
     <section id="features" className="container mx-auto px-4 py-16 relative z-10">
@@ -90,9 +108,9 @@ export function FeatureCards() {
             whileHover={{ scale: 1.05, y: -5 }}
             className="group"
           >
-            <Card className={`bg-black/40 backdrop-blur-sm border-gray-800 hover:border-${feature.color}-400/50 transition-all duration-300 hover:shadow-lg ${glowClasses[feature.color as keyof typeof glowClasses]} h-full`}>
+            <Card className={`bg-black/40 backdrop-blur-sm border-gray-800 ${borderClasses[feature.color as keyof typeof borderClasses]} transition-all duration-300 hover:shadow-lg ${glowClasses[feature.color as keyof typeof glowClasses]} h-full`}>
               <CardHeader>
-                <div className={`h-12 w-12 rounded-lg bg-gradient-to-br from-${feature.color}-500/20 to-${feature.color}-500/5 border border-${feature.color}-400/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                <div className={`h-12 w-12 rounded-lg border flex items-center justify-center mb-4 group-hover:scale-110 transition-transform ${bgClasses[feature.color as keyof typeof bgClasses]}`}>
                   <feature.icon className={`h-6 w-6 ${colorClasses[feature.color as keyof typeof colorClasses]}`} />
                 </div>
                 <CardTitle className="text-gray-100 group-hover:text-white transition-colors">
