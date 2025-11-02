@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { LetterGlitchBackground } from "@/components/ui/letter-glitch-background";
+import GlitchText from "@/components/ui/glitch-text";
 import { useState, useEffect } from "react";
 
 export function HeroSection() {
@@ -20,14 +21,16 @@ export function HeroSection() {
       <LetterGlitchBackground glitchSpeed={50} />
       
       <div className="relative z-10 container mx-auto px-4">
-        <motion.h1
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-6xl md:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 neon-glow mb-6"
+          className="mb-6"
         >
-          DevCentral
-        </motion.h1>
+          <GlitchText speed={0.5} enableShadows={true} enableOnHover={false}>
+            DevCentral
+          </GlitchText>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0 }}
