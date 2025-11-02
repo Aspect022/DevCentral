@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { motion, PanInfo, useMotionValue, useTransform } from 'framer-motion';
+import { motion, PanInfo, useMotionValue, useTransform, MotionValue, Transition } from 'framer-motion';
 import React, { JSX } from 'react';
 
 // replace icons with your own if needed
@@ -61,6 +61,47 @@ const DRAG_BUFFER = 0;
 const VELOCITY_THRESHOLD = 500;
 const GAP = 16;
 const SPRING_OPTIONS = { type: 'spring' as const, stiffness: 300, damping: 30 };
+
+interface CarouselCardProps {
+  item: CarouselItem;
+  index: number;
+  x: MotionValue<number>;
+  trackItemOffset: number;
+  itemWidth: number;
+  round: boolean;
+  effectiveTransition: Transition;
+}
+
+function CarouselCard({ item, index, x, trackItemOffset, itemWidth, round, effectiveTransition }: CarouselCardProps) {
+  const range = [-(index + 1) * trackItemOffset, -index * trackItemOffset, -(index - 1) * trackItemOffset];
+  const outputRange = [90, 0, -90];
+  const rotateY = useTransform(x, range, outputRange, { clamp: false });
+
+  return (
+    <motion.div
+      className={`relative shrink-0 flex flex-col ${ round ? 'items-center justify-center text-center bg-[#060010] border-0' : 'items-start justify-between bg-[#222] border border-[#222] rounded-[12px]' } overflow-hidden cursor-grab active:cursor-grabbing`}
+      style={{
+        width: itemWidth,
+        height: round ? itemWidth : '100%',
+        rotateY: rotateY,
+        ...(round && { borderRadius: '50%' })
+      }}
+      transition={effectiveTransition}
+    >
+      <div className={`${round ? 'p-0 m-0' : 'mb-4 p-5'}`}>
+        <div className="mb-4">
+          {item.icon}
+        </div>
+        <h3 className="text-lg font-semibold mb-2 text-white">
+          {item.title}
+        </h3>
+        <p className="text-sm text-gray-400">
+          {item.description}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function Carousel({
   items = DEFAULT_ITEMS,
@@ -177,36 +218,18 @@ export default function Carousel({
         transition={effectiveTransition}
         onAnimationComplete={handleAnimationComplete}
       >
-        {carouselItems.map((item, index) => {
-          const range = [-(index + 1) * trackItemOffset, -index * trackItemOffset, -(index - 1) * trackItemOffset];
-          const outputRange = [90, 0, -90];
-          const rotateY = useTransform(x, range, outputRange, { clamp: false });
-          return (
-            <motion.div
-              key={index}
-              className={`relative shrink-0 flex flex-col ${ round ? 'items-center justify-center text-center bg-[#060010] border-0' : 'items-start justify-between bg-[#222] border border-[#222] rounded-[12px]' } overflow-hidden cursor-grab active:cursor-grabbing`}
-              style={{
-                width: itemWidth,
-                height: round ? itemWidth : '100%',
-                rotateY: rotateY,
-                ...(round && { borderRadius: '50%' })
-              }}
-              transition={effectiveTransition}
-            >
-              <div className={`${round ? 'p-0 m-0' : 'mb-4 p-5'}`}>
-                <div className="mb-4">
-                  {item.icon}
-                </div>
-                <h3 className="text-lg font-semibold mb-2 text-white">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-gray-400">
-                  {item.description}
-                </p>
-              </div>
-            </motion.div>
-          );
-        })}
+        {carouselItems.map((item, index) => (
+          <CarouselCard
+            key={index}
+            item={item}
+            index={index}
+            x={x}
+            trackItemOffset={trackItemOffset}
+            itemWidth={itemWidth}
+            round={round}
+            effectiveTransition={effectiveTransition}
+          />
+        ))}
       </motion.div>
       <div className={`flex w-full justify-center ${round ? 'absolute z-20 bottom-12 left-1/2 -translate-x-1/2' : ''}`}>
         <div className="flex gap-2 mt-4">
@@ -226,3 +249,4 @@ export default function Carousel({
     </div>
   );
 }
+

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/ui/mode-toggle";
-import { Code, Github } from "lucide-react";
+import { Github } from "lucide-react";
 import { HeroSection } from "@/components/layout/hero-section";
 import { FeatureCarousel } from "@/components/layout/feature-carousel";
 import { CTASection } from "@/components/layout/cta-section";
@@ -23,7 +23,7 @@ export default function Home() {
         <nav className="fixed top-0 left-0 right-0 z-50 border-b border-cyan-400/20 bg-black/80 backdrop-blur-lg">
           <div className="container mx-auto px-4 h-16 flex items-center justify-between">
             <PillNav
-              logo="/favicon.ico"
+              logo="/next.svg"
               logoAlt="DevCentral"
               items={navItems}
               baseColor="#00ffff"
