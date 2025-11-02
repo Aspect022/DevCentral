@@ -238,14 +238,14 @@ const PillNav: React.FC<PillNavProps> = ({
   const isRouterLink = (href?: string) => href && !isExternalLink(href);
 
   const cssVars = {
-    ['--base' as string]: baseColor,
-    ['--pill-bg' as string]: pillColor,
-    ['--hover-text' as string]: hoveredPillTextColor,
-    ['--pill-text' as string]: resolvedPillTextColor,
-    ['--nav-h' as string]: '42px',
-    ['--logo' as string]: '36px',
-    ['--pill-pad-x' as string]: '18px',
-    ['--pill-gap' as string]: '3px'
+    '--base': baseColor,
+    '--pill-bg': pillColor,
+    '--hover-text': hoveredPillTextColor,
+    '--pill-text': resolvedPillTextColor,
+    '--nav-h': '42px',
+    '--logo': '36px',
+    '--pill-pad-x': '18px',
+    '--pill-gap': '3px'
   } as React.CSSProperties;
 
   return (
