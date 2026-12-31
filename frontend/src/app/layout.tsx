@@ -1,24 +1,13 @@
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "@fontsource-variable/schibsted-grotesk/index.css";
 import type { Metadata } from "next";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
-  title: "DevCentral - Unified Developer Ecosystem",
-  description: "A complete developer ecosystem with code management, AI assistance, code reviews, project tracking, and idea collaboration.",
+  title: { default: "DevCentral", template: "%s · DevCentral" },
+  description: "Keep your tasks, snippets, ideas and pull request notes in one place. No account needed.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="font-mono antialiased">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          {children}
-        </ThemeProvider>
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body>{children}</body></html>;
 }
