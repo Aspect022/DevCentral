@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { merge, readBackup } from "./backup";
 import { samples } from "./samples";
 import type { Collection, Fields, Idea, Task, Workspace } from "./types";
 
@@ -30,6 +31,8 @@ interface Value {
   plan(ideaId: string, projectId: string, newProject: string): void;
   clearExamples(): void;
   bringIn(): Promise<void>;
+  /** Adds what is in a backup file, and returns how many items came back. */
+  restore(file: File): Promise<number | null>;
   signOut(): Promise<void>;
   dismissError(): void;
 }
@@ -179,6 +182,20 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           setState({ ...state, data: { ...empty(), ...saved }, waiting: 0 });
         } catch (problem) {
           setError((problem as Error).message);
+        }
+      },
+      async restore(file) {
+        setError("");
+        try {
+          // The examples make room for your own work.
+          const { data: next, changed } = merge(state.examples ? empty() : data, await readBackup(file));
+          commit(next, async () => {
+            for (const [collection, item] of changed) await send("PUT", collection, item.id, withoutId(item));
+          });
+          return changed.length;
+        } catch (problem) {
+          setError((problem as Error).message);
+          return null;
         }
       },
       async signOut() {

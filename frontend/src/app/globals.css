@@ -169,6 +169,10 @@ dialog .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
 .where { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 64px; background: var(--ink); color: #fff; padding: clamp(48px, 6vw, 88px) max(20px, calc((100vw - 1320px) / 2)); }
 .where h2 { font-size: clamp(30px, 3.4vw, 44px); }
 .where p + p { margin-top: 14px; }
+.with-backup { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 28px; }
+.backup { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; }
+.backup .textual { color: var(--ink); }
+.backup [role="status"]:empty { margin-right: -22px; }
 .foot.dark { background: var(--ink); color: #c9c7d3; border-top: 1px solid #3a3845; }
 
 @media (max-width: 1000px) {

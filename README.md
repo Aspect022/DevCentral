@@ -13,7 +13,7 @@ Keep your tasks, snippets, ideas and pull request notes in one place, with one s
 - **Ideas**: write one line, and turn it into a task when it's ready.
 - **Reviews**: open any public pull request, note what you think of each file and copy it all as one comment.
 
-It works without an account: your workspace is saved in your browser. If you run the backend and sign in with GitHub, it's saved to your account instead, and you can bring in what you already had.
+It works without an account: your workspace is saved in your browser, and you can download it as a backup file and open it on another computer. If you run the backend and sign in with GitHub, it's saved to your account instead, and you can bring in what you already had.
 
 ## Run it
 

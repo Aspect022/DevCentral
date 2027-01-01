@@ -69,3 +69,35 @@ test("a pull request is reviewed file by file", async ({ page }) => {
   await page.getByRole("button", { name: /Fix the cache/ }).click();
   await expect(page.getByLabel("Note on this file")).toHaveValue("What clears this?");
 });
+
+test("a backup brings a cleared workspace back, and only once", async ({ page }) => {
+  await page.goto("/ideas");
+  await page.getByLabel("Write it down before it goes").fill("Dark mode");
+  await page.getByRole("button", { name: "Keep idea" }).click();
+  const started = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download a backup" }).click();
+  const file = await (await started).path();
+
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.getByText("Dark mode")).toHaveCount(0);
+  await page.getByLabel("Backup file").setInputFiles(file);
+  await expect(page.getByText(/items brought back/)).toBeVisible();
+  await expect(page.getByText("Dark mode")).toHaveCount(1);
+  await expect(page.getByText("Compare two cities side by side")).toHaveCount(1);
+
+  await page.getByLabel("Backup file").setInputFiles(file);
+  await expect(page.getByText("Everything in it is already here.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Dark mode")).toHaveCount(1);
+});
+
+test("a wrong or damaged file changes nothing", async ({ page }) => {
+  await page.goto("/ideas");
+  const open = (content: string) => page.getByLabel("Backup file").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from(content) });
+  await open("hello");
+  await expect(page.getByRole("alert").filter({ hasText: "isn't a DevCentral backup" })).toBeVisible();
+  await open(JSON.stringify({ app: "devcentral", ideas: [{ id: "1", title: 5 }] }));
+  await expect(page.getByRole("alert").filter({ hasText: "damaged" })).toBeVisible();
+  await expect(page.getByText("Compare two cities side by side")).toBeVisible();
+});

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { downloadBackup } from "@/lib/backup";
 import { useWorkspace } from "@/lib/workspace";
 import { Logo } from "./Logo";
 
@@ -35,8 +36,35 @@ export function Shell({ children }: { children: ReactNode }) {
         )}
         {children}
       </main>
-      <footer className="foot">{user ? `Saved to ${user.login}'s account.` : "Saved in this browser only. Clearing its data deletes your workspace."}</footer>
+      <footer className="foot with-backup">
+        <span>{user ? `Saved to ${user.login}'s account.` : "Saved in this browser only. Keep a backup, because clearing its data deletes your workspace."}</span>
+        <Backup />
+      </footer>
     </>
+  );
+}
+
+/** Saves the workspace as a file, and opens one again. */
+function Backup() {
+  const { data, restore } = useWorkspace();
+  const [said, setSaid] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+
+  async function open(file?: File) {
+    if (!file) return;
+    const back = await restore(file);
+    setSaid(back === null ? "" : back === 0 ? "Everything in it is already here." : `${back} item${back === 1 ? "" : "s"} brought back.`);
+    if (back === null) scrollTo({ top: 0 });
+  }
+
+  return (
+    <span className="backup">
+      <span role="status">{said}</span>
+      <button className="textual" onClick={() => { downloadBackup(data); setSaid("Backup downloaded."); }}>Download a backup</button>
+      <button className="textual" onClick={() => input.current?.click()}>Open a backup</button>
+      <input ref={input} type="file" accept=".json,application/json" hidden aria-label="Backup file"
+        onChange={(event) => { void open(event.target.files?.[0]); event.target.value = ""; }} />
+    </span>
   );
 }
 
