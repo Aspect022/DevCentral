@@ -101,3 +101,16 @@ test("a wrong or damaged file changes nothing", async ({ page }) => {
   await expect(page.getByRole("alert").filter({ hasText: "damaged" })).toBeVisible();
   await expect(page.getByText("Compare two cities side by side")).toBeVisible();
 });
+
+test("the first click after writing a note is not lost", async ({ page }) => {
+  await page.goto("/reviews");
+  await page.getByLabel("Overall note").fill("Read the tests first.");
+  await page.getByLabel("Overall note").focus();
+  const button = page.getByRole("button", { name: "Needs changes", exact: true });
+  const box = (await button.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(100);
+  await page.mouse.up();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+});

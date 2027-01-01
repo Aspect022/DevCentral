@@ -13,6 +13,13 @@ export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const { user, signIn, examples, error, waiting, clearExamples, bringIn, signOut, dismissError } = useWorkspace();
 
+  // The notice about the examples goes with the first change. Another takes its place until the next page,
+  // because a page that moves between pressing and letting go of the mouse loses the click.
+  const [had, setHad] = useState(examples);
+  const [yours, setYours] = useState("");
+  if (had && !examples) { setHad(false); setYours(path); }
+  if (yours && yours !== path) setYours("");
+
   return (
     <>
       <header className="bar">
@@ -30,6 +37,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <main className="work">
         {error && <p className="notice bad" role="alert">{error} <button className="textual" onClick={dismissError}>Dismiss</button></p>}
         {examples && <p className="notice">These are examples to try. <button className="textual" onClick={clearExamples}>Start with an empty workspace</button></p>}
+        {yours === path && !user && <p className="notice">Your changes are saved in this browser. <button className="textual" onClick={() => setYours("")}>Got it</button></p>}
         {waiting > 0 && (
           <p className="notice">This browser has {waiting} item{waiting > 1 ? "s" : ""} from before you signed in.{" "}
             <button className="textual" onClick={() => void bringIn()}>Move {waiting > 1 ? "them" : "it"} to your account</button></p>
