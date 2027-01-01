@@ -4,6 +4,8 @@
 
 Keep your tasks, snippets, ideas and pull request notes in one place, with one search across all of them.
 
+[![Watch the demo](docs/cover.webp)](https://github.com/Aspect022/DevCentral/releases/tag/demo-video)
+
 ![The DevCentral board](docs/images/board.png)
 
 - **Board**: tasks by project. Drag them between columns, set priorities and due dates.
