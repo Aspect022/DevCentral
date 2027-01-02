@@ -4,7 +4,7 @@
 
 Keep your tasks, snippets, ideas and pull request notes in one place, with one search across all of them.
 
-[![Watch the demo](docs/cover.webp)](https://github.com/Aspect022/DevCentral/releases/tag/demo-video)
+[![Watch the demo](docs/cover.webp)](https://jayeshrl.vercel.app/projects?project=devcentral)
 
 ![The DevCentral board](docs/images/board.png)
 
